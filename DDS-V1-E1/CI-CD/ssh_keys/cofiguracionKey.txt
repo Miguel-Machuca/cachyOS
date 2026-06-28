@@ -1,0 +1,8 @@
+
+
+# Dar permisos a la ssh_key
+ chmod 600 [name_ssh_key].pem
+
+
+# Ingresar a la MV a través de la ssh_key
+ ssh -i [name_ssh_key].pem azureuser@[ip_publica]

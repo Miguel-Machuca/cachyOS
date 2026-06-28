@@ -1,0 +1,13 @@
+semgrep --config=auto --json --output semgrep-results.json .
+
+semgrep --config=auto --output semgrep-results.json .
+
+semgrep --config=auto --output semgrep-results .
+
+semgrep --config=auto . | iconv -f utf-8 -t utf-8 > semgrep-results.json
+
+semgrep --config=auto . | iconv -f utf-8 -t utf-8
+
+semgrep --config=auto . | iconv
+
+semgrep --config=auto .

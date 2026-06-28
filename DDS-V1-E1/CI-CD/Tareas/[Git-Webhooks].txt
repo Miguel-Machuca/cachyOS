@@ -1,0 +1,9 @@
+
+Git
+https://learngitbranching.js.org/?locale=es_MX
+
+Git commit - Good practices
+https://dev.to/sheraz4194/good-commit-vs-bad-commit-best-practices-for-git-1plc
+
+Configure GitHub Webhooks with Jenkins running localhost with NGrok
+https://www.youtube.com/watch?v=ovgcEU0aW4o

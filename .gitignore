@@ -1,0 +1,26 @@
+# Archivos de caché y temporales
+*.log
+*.tmp
+*.cache
+*.sqlite
+*.sqlite-journal
+*.wal
+
+# Directorios de navegador y descargas
+ftos/~/.gemini/
+ftos/drive-download-*.zip
+ftos/drive-download-*/
+
+# Submódulos y archivos grandes (opcional)
+z_documentos_de_programacion/
+
+# Claves y secretos (¡importante!)
+*.pem
+*.key
+*.pub
+id_*
+git
+git.pub
+github-recovery-codes.txt
+password.txt
+DDS-V1-E1/DevSecOps/ssh-key/

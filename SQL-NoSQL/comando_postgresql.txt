@@ -1,0 +1,15 @@
+
+# Usar la base de datos alojada en un contenedor de docker
+docker exec -it mi-postgres psql -U postgres
+
+
+# Crear base de datos
+psql -U postgres -c "CREATE DATABASE memorial_park_db;"
+
+# Ejecutar schema
+psql -U postgres -d memorial_park_db -f database/schema.sql
+
+
+# Credenciales
+usuario: postgres
+password: mi_contraseña

@@ -1,0 +1,15 @@
+quiero que me ayudes a crear un Spec-Driven Development (SDD) paso a paso, tengo las siguientes preguntas:
+¿Qué proyecto quieres construir?
+ Quiero construir un diagramador de clases, y que incluyan todos sus tipos de relaciones, y que las clases se le pueda incluir propiedades y metodos, que sea interactivo con varios usuarios, eso quiere decir que si se está modificando una clase los demás usuarios podran ver los cambios en tiempo real, la relación de asociación será bidireccional, y que también exista la relación de muchos a muchos con la cual se crearía una clase intermedia, y que exista un botón con la cual convierta ese diagrama de clases en un diagrama de mvc, en el diagrama mvc quiero que se utilice la relación de asociación unidireccional, y que conviertas esa clase intermedia de la relación de muchos a muchos a un detalleClase que se relaciona con una relación de composición quiero que te guíes de la imagen para que veas la conversión de un diagrama de clases a una arquitectura mvc, después de convertirlo al diagrama mvc quisiera que haya un botón con el cual pueda exportar esas clases y convertirlas en un proyecto spring web mvc
+¿Cuál es el objetivo principal?
+Mi objetivo principal es crear un diagramador de clases con el cual me pueda generar código o las clases y propiedades y métodos que se muestran en el diagrama respecto al diagrama que hice
+
+### **Stack Tecnológico**
+
+| Componente | Tecnología | Justificación |
+|------------|------------|---------------|
+| **Frontend** | React + TypeScript + mxGraph | Librería profesional de diagramas |
+| **Backend** | Spring Boot + WebSocket | Colaboración en tiempo real |
+| **Base de Datos** | PostgreSQL | Persistencia de diagramas |
+| **Generación Código** | FreeMarker | Plantillas flexibles para Spring |
+| **Colaboración** | STOMP over WebSocket | Protocolo estándar para tiempo real |

@@ -1,0 +1,21 @@
+
+
+############################## - MSSQL - ###################################
+
+docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Password123!" \
+         -p 1433:1433 --name sqlserver-dev \
+         -v sqlserver_data:/var/opt/mssql \
+         -d mcr.microsoft.com/mssql/server:2022-latest
+
+
+############################## - MSSQL - ###################################
+
+
+############################## - PGSQL - ###################################
+
+
+docker run --name mi-postgres -e POSTGRES_PASSWORD=mi_contraseña -d -p 5432:5432 -v volumen-postgres:/var/lib/postgresql/data postgres
+
+
+
+############################## - PGSQL - ###################################

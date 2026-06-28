@@ -1,0 +1,23 @@
+name: DAST Scan with OWASP ZAP
+on: [push]
+jobs:
+  dast-scan:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Start ZAP Docker scan
+      run: |
+        docker run -v $(pwd):/zap/wrk -t owasp/zap2docker-stable zap-baseline.py \
+          -t http://my-web-app-url:8080 \
+          -g gen.conf \
+          -r zap-report.html
+      env:
+        MY_WEB_APP_URL: ${{ secrets.WEB_APP_URL }}
+
+    - name: Upload ZAP report
+      uses: actions/upload-artifact@v3
+      with:
+        name: zap-report
+        path: zap-report.html

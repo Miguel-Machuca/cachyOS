@@ -1,0 +1,126 @@
+
+
+
+⚙️ Configuración de un Agente Docker SSH
+Este método utiliza una imagen oficial que viene preconfigurada para conectarse al controlador de Jenkins via SSH .
+
+Paso 1: Generar un Par de Claves SSH
+La comunicación segura entre tu controlador de Jenkins y el agente requiere claves SSH. Ejecuta este comando en la máquina donde esté tu Jenkins (o desde donde vayas a gestionar las claves) :
+
+bash
+ssh-keygen -f ~/.ssh/jenkins_agent_key
+Presiona Enter dos veces si no quieres establecer una frase de paso (passphrase) .
+
+Esto genera dos archivos: jenkins_agent_key (la clave privada) y jenkins_agent_key.pub (la clave pública) .
+
+Paso 2: Añadir la Clave Privada a Jenkins
+En la interfaz web de Jenkins, ve a Manage Jenkins > Manage Credentials .
+
+En el ámbito global, haz clic en Add Credentials .
+
+Configúralas de la siguiente manera :
+
+Kind: SSH Username with private key
+
+Username: jenkins
+
+Private Key: Selecciona Enter directly y pega el contenido completo del archivo jenkins_agent_key (la clave privada) .
+
+ID: Asígnale un ID descriptivo, como jenkins-ssh-key .
+
+Paso 3: Crear el Contenedor del Agente
+Ahora, inicia el agente como un contenedor Docker. Asegúrate de reemplazar <tu_clave_publica_aqui> con el contenido del archivo jenkins_agent_key.pub .
+
+docker build -t custom-jenkins-agent .
+
+
+bash
+docker run -d --rm --name=jenkins-agent \
+        --network jenkins \
+        -p 4444:22 \
+        -u root \
+        -v /var/run/docker.sock:/var/run/docker.sock \
+        -e "JENKINS_AGENT_SSH_PUBKEY=<tu_clave_publica_aqui>" \
+        custom-jenkins-agent
+
+//////////////////////////////////////////////
+docker run -d --name=jenkins-agent \
+        --network jenkins \
+        -p 4444:22 \
+        -u root \
+        -v /var/run/docker.sock:/var/run/docker.sock \
+        -e "JENKINS_AGENT_SSH_PUBKEY=ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDIKeaYaoKAIIHWPlKi4Lg/yjoG0/IlA+8XFUHo70kVR mangelmy@cachyos" \
+        custom-jenkins-agent
+////////////////////////////////////////////
+docker run -d \
+  --name jenkins-agent \
+  --network host \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  # ... include any other necessary volumes, environment variables, or arguments ...
+  your-jenkins-agent-image
+
+///////////////////////////////////////////
+docker run -d \
+  --name jenkins-agent \
+  --group-add TU_GID_AQUI \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -p 4444:22 \
+  tu-imagen-jenkins-agent
+//////////////////////////////////////////////
+docker run -d --name=jenkins-agent \
+        --network jenkins \
+        --group-add 961 \
+        -p 4444:22 \
+        -u root \
+        -v /var/run/docker.sock:/var/run/docker.sock \
+        -e "JENKINS_AGENT_SSH_PUBKEY=ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDIKeaYaoKAIIHWPlKi4Lg/yjoG0/IlA+8XFUHo70kVR mangelmy@cachyos" \
+        custom-jenkins-agent
+////////////////////////////////////////////
+
+docker network create jenkins
+docker network create --driver bridge --subnet 172.21.0.0/16 --gateway 172.21.0.1 jenkins
+
+docker network connect jenkins jenkins
+
+docker network connect jenkins jenkins-agent
+
+apk update && apk add sqlite
+
+# Agregar jenkins al grupo docker (método Alpine)
+addgroup jenkins docker
+
+#Descubre el GID del grupo docker en tu máquina física (host). Ejecuta en tu terminal:
+stat -c '%g' /var/run/docker.sock
+
+#reiniciar el servicio docker para que funcione el servicio
+sudo systemctl restart docker
+
+# Solución temporal para testing - cambiar permisos del socket
+IMPORTANTE:
+docker exec -u root jenkins-agent chmod 666 /var/run/docker.sock
+
+  Nota sobre el puerto: Si tu máquina ya tiene un servicio SSH usando el puerto 22, deberás mapear a un puerto diferente, por ejemplo, -p 4444:22 . Si usas --network jenkins, el contenedor se puede comunicar internamente por el puerto 22 sin mapear puertos en el host .
+
+Paso 4: Configurar el Nodo en Jenkins
+Ve a Manage Jenkins > Nodes y haz clic en New Node .
+
+Asígnale un nombre (ej. docker-agent) y elige Permanent Agent.
+
+Rellena los campos clave :
+
+Remote root directory: /home/jenkins/agent
+
+Labels: docker (¡Esta es la etiqueta crucial para tu pipeline!)
+
+Usage: Use this node as much as possible
+
+Launch method: Launch agents via SSH
+
+Host: Si el contenedor está en la misma red Docker que Jenkins (usaste --network jenkins), pon el nombre del contenedor, jenkins-agent. Si no, usa la IP de la máquina host.
+
+Credentials: Selecciona la credencial SSH que creaste en el Paso 2.
+
+Host Key Verification Strategy: Non verifying Verification Strategy (para entornos de prueba) .
+
+Haz clic en Save. El agente debería aparecer como online en unos segundos. Puedes ver los logs para confirmar la conexión .
+

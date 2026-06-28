@@ -1,0 +1,9 @@
+
+
+#SEMGREP
+docker run --rm -v "$(pwd):/src" semgrep/semgrep semgrep scan --config=auto .
+docker run --rm -v "$(pwd):/src" semgrep/semgrep semgrep scan --config=auto --verbose .
+
+
+# OWASP ZAP
+docker run -v $(pwd)/zap-reports:/zap/wrk/:rw -t --network host ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost -r zap-report.html

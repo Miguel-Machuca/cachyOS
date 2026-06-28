@@ -1,0 +1,4 @@
+# Si es Alpine Linux:
+
+apk add --no-cache nodejs npm maven
+apk add --no-cache python3 make g++

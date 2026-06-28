@@ -1,0 +1,33 @@
+
+Trivy
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --format json --output trivy-report.json nginx:latest
+
+Zap
+docker run --rm -d -v $(pwd)/zap-reports:/zap/wrk:Z --network host ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000 -r zap-report.html
+
+
+
+LABORATORIO 2
+docker run --rm -d -p 3000:3000 bkimminich/juice-shop
+
+pa Linux
+docker run --rm -v $(pwd)/zap-reports:/zap/wrk:Z --network host ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000 -r zap-report.html
+
+pa windows
+docker run --rm -v $(pwd)/zap-reports:/zap/wrk:Z --network host zaproxy/zap-stable zap-baseline.py -t http://localhost:3000 -r zap-report.html
+
+
+LABORATORIO 3
+
+para que sea .json
+docker run --rm -v ${PWD}:/scan aquasec/trivy:latest image --format json --output /scan/trivy-report.json nginx:latest
+
+para que sea .html
+docker run --rm -v ${PWD}:/scan aquasec/trivy:latest image --format template --template "@contrib/html.tpl" --output /scan/trivy-report.html nginx:latest
+
+
+docker run --rm --name trivy-scanner aquasec/trivy:latest image --format json --output /tmp/trivy-report.json nginx:latest
+docker cp trivy-scanner:/tmp/trivy-report.json ./trivy-report.json
+
+
+docker run --rm --mount type=bind,source="$PWD",target=/scan aquasec/trivy:latest image --scanners vuln --timeout 30m --format json --output /scan/trivy-report.json nginx:latest

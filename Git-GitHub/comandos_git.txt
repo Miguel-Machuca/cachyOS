@@ -1,0 +1,18 @@
+# 1. Crear un directorio y inicializar git
+mkdir mi-proyecto-frontend
+cd mi-proyecto-frontend
+git init
+
+# 2. Añadir el repositorio remoto
+git remote add origin <URL_DEL_REPOSITORIO>
+
+# 3. Habilitar sparse checkout
+git config core.sparseCheckout true
+
+# 4. Especificar qué directorios queremos
+echo "[nombre_carpeta]/*" >> .git/info/sparse-checkout
+
+echo "[otro_archivo.extension]" >> .git/info/sparse-checkout
+
+# 5. Descargar solo los archivos especificados
+git pull origin main

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ThreatModel ModelVersion="2025.09.12" SessionVersion="1" ID="{A7B9C8D2-E4F6-489A-B37B-19C5D3F8A1E2}" Name="Plataforma de Telemedicina" Author="Security Team" Version="1.0" Owner="Development Team" Description="Modelo de amenazas para plataforma de consultas médicas en línea y recetas digitales">
+  
+  <DrawingSurface>
+    <!-- Diagrama de flujo de datos -->
+    <Entity Type="External Interactor" ID="{B3A1C9D8-E2F4-487A-A27B-09C5D3F7A1E3}" Name="Paciente" Description="Usuario final que solicita consultas médicas"/>
+    <Entity Type="Process" ID="{C4B2D8E9-F3E5-498B-B38C-28D6E4G9B2F4}" Name="Plataforma Web" Description="Aplicación web principal para telemedicina"/>
+    <Entity Type="External Interactor" ID="{D5C3E9F0-G4F6-4A9C-C49D-39E7F5H0C3G5}" Name="Doctor" Description="Médico que proporciona consultas y recetas"/>
+    <Entity Type="Data Store" ID="{E6D4F0G1-H5G7-4B9D-D5A0-4A0F8G6I1D4H}" Name="DB Médica" Description="Base de datos de registros médicos y pacientes"/>
+    
+    <!-- Flujos de datos -->
+    <Flow Source="{B3A1C9D8-E2F4-487A-A27B-09C5D3F7A1E3}" Target="{C4B2D8E9-F3E5-498B-B38C-28D6E4G9B2F4}" Name="Solicitud de consulta" Description="Paciente solicita consulta médica"/>
+    <Flow Source="{C4B2D8E9-F3E5-498B-B38C-28D6E4G9B2F4}" Target="{D5C3E9F0-G4F6-4A9C-C49D-39E7F5H0C3G5}" Name="Asignación de consulta" Description="Plataforma asigna consulta a médico disponible"/>
+    <Flow Source="{D5C3E9F0-G4F6-4A9C-C49D-39E7F5H0C3G5}" Target="{C4B2D8E9-F3E5-498B-B38C-28D6E4G9B2F4}" Name="Diagnóstico y receta" Description="Médico envía diagnóstico y receta digital"/>
+    <Flow Source="{C4B2D8E9-F3E5-498B-B38C-28D6E4G9B2F4}" Target="{E6D4F0G1-H5G7-4B9D-D5A0-4A0F8G6I1D4H}" Name="Almacenamiento de datos" Description="Almacenamiento seguro de información médica"/>
+    <Flow Source="{E6D4F0G1-H5G7-4B9D-D5A0-4A0F8G6I1D4H}" Target="{C4B2D8E9-F3E5-498B-B38C-28D6E4G9B2F4}" Name="Consulta de historial" Description="Consulta de historial médico del paciente"/>
+  </DrawingSurface>
+  
+  <Threats>
+    <!-- Amenazas identificadas usando metodología STRIDE -->
+    
+    <!-- Spoofing -->
+    <Threat ID="{F7E5G2H3-I6H8-4C9E-E6B1-5B1G9H7J2E5I}" Type="Spoofing" Target="{B3A1C9D8-E2F4-487A-A27B-09C5D3F7A1E3}" Status="Mitigated">
+      <Title>Suplantación de identidad de paciente</Title>
+      <Description>Un atacante podría suplantar la identidad de un paciente para acceder a consultas médicas o recetas:cite[6]:cite[9]</Description>
+      <Mitigation>Implementar autenticación multifactor (MFA) y verificación de identidad durante el registro:cite[5]:cite[9]</Mitigation>
+      <Priority>High</Priority>
+    </Threat>
+    
+    <Threat ID="{G8F6H3I4-J7I9-4D0F-F7C2-6C2H0I8K3F6J}" Type="Spoofing" Target="{D5C3E9F0-G4F6-4A9C-C49D-39E7F5H0C3G5}" Status="Mitigated">
+      <Title>Suplantación de médico</Title>
+      <Description>Un atacante podría impersonar a un médico para emitir recetas fraudulentas:cite[6]:cite[9]</Description>
+      <Mitigation>Verificación de credenciales médicas y sistema de certificación digital:cite[9]</Mitigation>
+      <Priority>High</Priority>
+    </Threat>
+    
+    <!-- Tampering -->
+    <Threat ID="{H9G7I4J5-K8J0-4E1G-G8D3-7D3I1J9L4G7K}" Type="Tampering" Target="{E6D4F0G1-H5G7-4B9D-D5A0-4A0F8G6I1D4H}" Status="Mitigated">
+      <Title>Manipulación de historial médico</Title>
+      <Description>Modificación no autorizada de registros médicos en la base de datos:cite[6]:cite[9]</Description>
+      <Mitigation>Implementar firmas digitales y hash criptográfico para verificar integridad de datos:cite[5]:cite[9]</Mitigation>
+      <Priority>High</Priority>
+    </Threat>
+    
+    <Threat ID="{I0H8J5K6-L9K1-4F2H-H9E4-8E4J2K0M5H8L}" Type="Tampering" Target="{C4B2D8E9-F3E5-498B-B38C-28D6E4G9B2F4}" Status="Mitigated">
+      <Title>Modificación de recetas digitales</Title>
+      <Description>Alteración de recetas médicas durante la transmisión:cite[6]</Description>
+      <Mitigation>Usar TLS 1.3+ para cifrado end-to-end y validación de integridad:cite[5]:cite[9]</Mitigation>
+      <Priority>High</Priority>
+    </Threat>
+    
+    <!-- Repudiation -->
+    <Threat ID="{J1I9K6L7-M0L2-4G3I-I0F5-9F5K3L1N6I9M}" Type="Repudiation" Target="{D5C3E9F0-G4F6-4A9C-C49D-39E7F5H0C3G5}" Status="Mitigated">
+      <Title>Negación de consulta realizada</Title>
+      <Description>Un médico podría negar haber realizado una consulta o emitido una receta:cite[6]</Description>
+      <Mitigation>Implementar sistema de logging integral con sellado de tiempo y registros inmutables:cite[5]:cite[9]</Mitigation>
+      <Priority>Medium</Priority>
+    </Threat>
+    
+    <!-- Information Disclosure -->
+    <Threat ID="{K2J0L7M8-N1M3-4H4J-J1G6-0G6L4M2O7J0N}" Type="Information Disclosure" Target="{E6D4F0G1-H5G7-4B9D-D5A0-4A0F8G6I1D4H}" Status="Mitigated">
+      <Title>Exposición de datos médicos sensibles</Title>
+      <Description>Acceso no autorizado a información médica confidencial:cite[6]:cite[7]</Description>
+      <Mitigation>Cifrado AES-256 para datos en reposo y políticas estrictas de control de acceso (RBAC):cite[5]:cite[9]</Mitigation>
+      <Priority>Critical</Priority>
+    </Threat>
+    
+    <Threat ID="{L3K1M8N9-O2N4-4I5K-K2H7-1H7M5N3P8K1O}" Type="Information Disclosure" Target="{C4B2D8E9-F3E5-498B-B38C-28D6E4G9B2F4}" Status="Mitigated">
+      <Title>Filtración en transmisión de datos</Title>
+      <Description>Interceptación de comunicaciones entre paciente-médico-plataforma:cite[6]</Description>
+      <Mitigation>Implementar cifrado TLS 1.3+ para todas las comunicaciones:cite[9]</Mitigation>
+      <Priority>High</Priority>
+    </Threat>
+    
+    <!-- Denial of Service -->
+    <Threat ID="{M4L2N9O0-P3O5-4J6L-L3I8-2I8N6O4Q9L2P}" Type="Denial of Service" Target="{C4B2D8E9-F3E5-498B-B38C-28D6E4G9B2F4}" Status="Mitigated">
+      <Title>Denegación de servicio de la plataforma</Title>
+      <Description>Ataque DDoS que afecta la disponibilidad del servicio:cite[6]:cite[7]</Description>
+      <Mitigation>Implementar AWS Shield o Cloudflare para protección DDoS y auto-scaling:cite[5]:cite[9]</Mitigation>
+      <Priority>Medium</Priority>
+    </Threat>
+    
+    <!-- Elevation of Privilege -->
+    <Threat ID="{N5M3O0P1-Q4P6-4K7M-M4J9-3J9O7P5R0M3Q}" Type="Elevation of Privilege" Target="{C4B2D8E9-F3E5-498B-B38C-28D6E4G9B2F4}" Status="Mitigated">
+      <Title>Elevación de privilegios de paciente a médico</Title>
+      <Description>Un paciente podría intentar escalar privilegios para acceder a funcionalidades de médico:cite[6]</Description>
+      <Mitigation>Implementar controles de acceso basados en roles (RBAC) y principio de mínimo privilegio:cite[5]:cite[9]</Mitigation>
+      <Priority>High</Priority>
+    </Threat>
+  </Threats>
+  
+  <Assumptions>
+    <Assumption>La plataforma cumple con regulaciones HIPAA y GDPR:cite[7]</Assumption>
+    <Assumption>Los parches de seguridad se aplican regularmente:cite[4]</Assumption>
+    <Assumption>El personal recibe entrenamiento periódico en seguridad:cite[7]</Assumption>
+  </Assumptions>
+  
+  <Mitigations>
+    <Mitigation ID="{M1}" Name="Autenticación Multifactor">
+      <Description>Implementar MFA para todos los usuarios usando aplicaciones autenticadoras o tokens hardware:cite[9]</Description>
+      <Status>Implemented</Status>
+    </Mitigation>
+    
+    <Mitigation ID="{M2}" Name="Cifrado End-to-End">
+      <Description>Cifrado TLS 1.3+ para datos en tránsito y AES-256 para datos en reposo:cite[9]</Description>
+      <Status>Implemented</Status>
+    </Mitigation>
+    
+    <Mitigation ID="{M3}" Name="Sistema de Logging Integral">
+      <Description>Implementar SIEM con registros inmutables y sellado de tiempo:cite[5]:cite[9]</Description>
+      <Status>Planned</Status>
+    </Mitigation>
+    
+    <Mitigation ID="{M4}" Name="Controles de Acceso Basados en Roles">
+      <Description>Implementar RBAC estricto con principio de mínimo privilegio:cite[9]</Description>
+      <Status>Implemented</Status>
+    </Mitigation>
+  </Mitigations>
+  
+</ThreatModel>

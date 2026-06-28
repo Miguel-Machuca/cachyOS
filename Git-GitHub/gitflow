@@ -1,0 +1,48 @@
+
+# Los cambios no se hacen en la rama master ni en la rama develop, todo se los cambios se hacen en las demás ramas
+
+# Iniciar gitflow
+git flow init
+
+# Iniciar una rama temporal feature para hacer los respectivos cambios
+git flow feature start [branch-name]
+
+git add .
+
+git commit -m ""
+
+# Terminar la rama temporal
+git flow feature finish [branch-name]
+
+# Subir los cambios a la rama develop
+git push origin develop
+
+# Crear la rama release para hacer cambios de develop hacia master
+git flow release start [v1.0.0]
+
+# Para saber en que rama estas
+git branch
+
+# Para cambiarte de rama
+git checkout [branch-name]
+
+# Terminar la rama release y los cambios se estan pasando a las ramas develop y master
+git add .
+
+git commit -m ""
+
+git flow release finish [v1.0.0]
+
+# Rama para arreglar la rama principal
+git flow hotfix start v1.0.1
+
+git add .
+
+git commit -m ""
+
+git flow hotfix finish v1.0.1
+
+# subir los cambios estando en la rama develop
+git push origin develop
+
+git push origin master --tags

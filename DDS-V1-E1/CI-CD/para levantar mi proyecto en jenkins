@@ -1,0 +1,92 @@
+
+PC
+# Crear el bridge
+    sudo ip link add name virbr0 type bridge
+
+# Activar el bridge
+    sudo ip link set virbr0 up
+
+# Asignar una IP al bridge (opcional pero recomendado)
+    sudo ip addr add 192.168.122.1/24 dev virbr0
+
+# Verificar que se creó
+    ip link show virbr0
+
+
+MV
+# Colocar en dispositivo de puente y el nombre del dispositivo: virbr0
+
+# 1. Forzar la obtención de IP via DHCP:
+    sudo dhclient -v enp1s0
+
+# 2. O configurar IP manualmente:
+
+    sudo ip addr add 192.168.122.100/24 dev enp1s0
+    sudo ip route add default via 192.168.122.1
+    echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf
+
+# 1. Usar dhcpcd (alternativa a dhclient):
+
+    sudo dhcpcd enp1s0
+
+# 2. O instalar dhclient:
+    sudo apt update
+    sudo apt install isc-dhcp-client
+    sudo dhclient -v enp1s0
+
+# Para reiniciar
+# En tu MV
+    sudo netplan apply
+# o
+    sudo systemctl restart systemd-networkd
+
+# Mostrar si está funcionando
+    ip addr show enp1s0
+
+
+Docker "Jenkins"
+# Para Jenkins
+    docker stop jenkins && docker rm jenkins
+
+    docker run -d --name jenkins -p 8181:8080 -p 50000:50000 -v /var/run/docker.sock:/var/run/docker.sock -v jenkins_home:/var/jenkins_home -u root jenkins/jenkins:lts
+
+# Entrar al contenedor
+    docker exec -it -u 0 jenkins /bin/bash
+
+# 1. Crear una red bridge personalizada
+    docker network create --driver bridge --subnet 192.168.100.0/24 jenkins-net
+
+# 2. Crear contenedor
+
+    docker run -d --name jenkins -p 8181:8080 -p 50000:50000 --network jenkins_net -v /var/run/docker.sock:/var/run/docker.sock -v jenkins_home:/var/jenkins_home -u root jenkins/jenkins:lts
+
+#
+    docker exec -it jenkins bash
+    apt-get update && apt-get install -y ca-certificates curl gnupg
+    ###########
+    install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/debian/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+chmod a+r /etc/apt/keyrings/docker.gpg
+echo \
+  "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/debian \
+  "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" | \
+  tee /etc/apt/sources.list.d/docker.list > /dev/null
+  ############
+  apt-get update && apt-get install -y docker-ce-cli
+    docker ps  # Debería listar los contenedores del host
+
+
+
+# 3. Agregar rutas estáticas (HOST)
+    sudo ip route add 192.168.122.0/24 via 192.168.43.229
+    sudo ip route add 192.168.100.0/24 via 192.168.122.1
+
+# 4. Conectar el contenedor a la red bridge por defecto también
+    docker network connect bridge jenkins
+
+# Verificar que ahora tiene múltiples IPs
+    docker inspect jenkins | grep IPAddress
+
+# Instalar ping (depende de la base)
+    apt update && apt install -y iputils-ping
+

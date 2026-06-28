@@ -1,0 +1,55 @@
+Inicio de Sesion de docker
+
+~/Desarrollo/DDS-V1-E1/DevSecOps 30s
+❯ gpg --generate-key
+gpg (GnuPG) 2.4.8; Copyright (C) 2025 g10 Code GmbH
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Nota: Usa "gpg --full-generate-key" para el diálogo completo de generación de clave.
+
+GnuPG debe construir un ID de usuario para identificar su clave.
+
+Nombre y apellidos: Miguel Angel Machuca Yavita
+Dirección de correo electrónico: mmangeliguel@gmail.com
+Ha seleccionado este ID de usuario:
+    "Miguel Angel Machuca Yavita <mmangeliguel@gmail.com>"
+
+¿Cambia (N)ombre, (D)irección o (V)ale/(S)alir? V
+Es necesario generar muchos bytes aleatorios. Es una buena idea realizar
+alguna otra tarea (trabajar en otra ventana/consola, mover el ratón, usar
+la red y los discos) durante la generación de números primos. Esto da al
+generador de números aleatorios mayor oportunidad de recoger suficiente
+entropía.
+Es necesario generar muchos bytes aleatorios. Es una buena idea realizar
+alguna otra tarea (trabajar en otra ventana/consola, mover el ratón, usar
+la red y los discos) durante la generación de números primos. Esto da al
+generador de números aleatorios mayor oportunidad de recoger suficiente
+entropía.
+gpg: /home/mangelmy/.gnupg/trustdb.gpg: se ha creado base de datos de confianza
+gpg: creado el directorio '/home/mangelmy/.gnupg/openpgp-revocs.d'
+gpg: certificado de revocación guardado como '/home/mangelmy/.gnupg/openpgp-revocs.d/A6254CBA64EF58CDD426737B00C64B37452CD97D.rev'
+claves pública y secreta creadas y firmadas.
+
+pub   ed25519 2025-09-18 [SC] [caduca: 2028-09-17]
+      A6254CBA64EF58CDD426737B00C64B37452CD97D
+uid                      Miguel Angel Machuca Yavita <mmangeliguel@gmail.com>
+sub   cv25519 2025-09-18 [E] [caduca: 2028-09-17]
+
+
+~/Desarrollo/DDS-V1-E1/DevSecOps 1m 17s
+❯ pass init A6254CBA64EF58CDD426737B00C64B37452CD97D
+mkdir: se ha creado el directorio '/home/mangelmy/.password-store/'
+Password store initialized for A6254CBA64EF58CDD426737B00C64B37452CD97D
+
+~/Desarrollo/DDS-V1-E1/DevSecOps
+❯ docker login -u mangelmy
+
+i Info → A Personal Access Token (PAT) can be used instead.
+         To create a PAT, visit https://app.docker.com/settings
+
+
+Password: admin1234 o admin123
+Login Succeeded
+
+PIN: 080698

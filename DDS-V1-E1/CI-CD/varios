@@ -1,0 +1,52 @@
+# Comprimir un archivo
+zip -r comprimido.zip nombre-carpeta/*.*
+
+
+# Levantar Jenkins en docker
+docker run -p 8080:8080 -p 50000:50000 --restart=on-failure --name jenkins jenkins/jenkins:lts
+
+# Ingresando a la maquina virtual del contenedor de jenkins
+docker exec -u 0 -it jenkins bash
+
+# Instalando dependencias en la MV de jenkins
+apt-get update
+apt-get install -y nodejs npm maven
+
+Aparte de instalar el docker.io
+Este comando
+RUN usermod -aG docker jenkins
+
+en el dockerfile
+
+EN LA TERMINAL DE DOCKER:
+docker exec -u 0 -it jenkins bash -lc '
+GID=$(stat -c "%g" /var/run/docker.sock);
+getent group docker >/dev/null || groupadd -g "$GID" docker || groupmod -g "$GID" docker;
+usermod -aG docker jenkins;
+chgrp docker /var/run/docker.sock; chmod 660 /var/run/docker.sock
+'
+docker restart Jenkins
+
+
+Y LUEGO EN LA UI DE JENKINS LE DAN BUILD NOW Y NO TENDRIAN PROBLEMA
+
+ssh-keygen -t ed25519 -C "tu_email@ejemplo.com"
+
+cat ~/.ssh/id_ed25519.pub
+
+cat ~/.ssh/id_ed25519
+
+
+ssh-keygen -t ed25519 -f ~/.ssh/nombre_de_la_clave
+
+cat ~/.ssh/nombre_de_la_clave.pub
+
+cat ~/.ssh/nombre_de_la_clave
+
+#######################################
+
+nohup java -jar demo-0.0.1-SNAPSHOT.jar --server.port=8080 > app.log 2>&1 &
+
+cat app.log
+
+#######################################

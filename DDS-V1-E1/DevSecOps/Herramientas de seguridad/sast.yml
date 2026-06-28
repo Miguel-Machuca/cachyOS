@@ -1,0 +1,18 @@
+steps:
+- task: SonarQubePrepare@5
+  inputs:
+    SonarQube: 'SonarQube-Server-Connection'
+    scannerMode: 'MSBuild'
+    projectKey: 'proyecto-key'
+    projectName: 'Proyecto'
+
+- task: DotNetCoreCLI@2
+  inputs:
+    command: 'build'
+    projects: '**/*.csproj'
+
+- task: SonarQubeAnalyze@5
+
+- task: SonarQubePublish@5
+  inputs:
+    pollingTimeoutSec: '300'

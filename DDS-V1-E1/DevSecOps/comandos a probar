@@ -1,0 +1,20 @@
+docker run --rm -e HOME=/home/jenkins -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/trivy-reports" aquasec/trivy:latest image --scanners vuln --timeout 30m --format json --output trivy-reports/trivy-report.json nginx:latest || true
+
+
+docker run --rm \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v "/home/mangelmy/trivy-reports:/trivy-reports" \
+  aquasec/trivy:latest image \
+  --scanners vuln --timeout 30m \
+  --format json \
+  --output /trivy-reports/trivy-report.json nginx:latest
+
+
+
+ docker run --rm \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v "/home/mangelmy/trivy-reports:/trivy-reports" \
+  aquasec/trivy:latest image \
+  --scanners vuln --timeout 30m \
+  --format json \
+  --output /trivy-reports/trivy-report.json nginx:latest
